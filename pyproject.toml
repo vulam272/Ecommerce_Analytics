@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ECOMMERCE_ANALYTICS"
+version = "0.1.0"
+description = "Building a Data Warehouse for Data Exploration and Analysis"
+
+# Dùng /src làm package root, có thể khai báo hàm trực tiếp từ file .py
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+# Scan trong thư mục src/ để tìm package
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Không dùng src/, để file .py trực tiếp trong thư mục gốc (Không khuyến khích, dễ import nhầm)
+##[tool.setuptools]
+##packages = ["."]
+
+#Nếu muốn dùng nhiều package con (Không khuyến khích, dễ import nhầm)
+##[tool.setuptools.packages.find]
+##where = ["."]
+
+# ====================
+# RUFF CONFIG
+# ====================
+[tool.ruff]
+line-length = 140 # Giới hạn độ dài dòng code
+target-version = "py311" # Phiên bản Python mục tiêu
+extend-exclude = ["data/", "logs/"] # Loại trừ thư mục không cần linting
+
+# Dùng Ruff như Black để format code
+[tool.ruff.format]
+quote-style = "double" # Sử dụng dấu ngoặc kép cho chuỗi
+indent-style = "space"# Sử dụng dấu cách để thụt lề
+skip-magic-trailing-comma = true 
+
+# Linting rules (thay cho flake8, isort, pydocstyle)
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle 
+  "F",   # pyflakes
+  "I",   # isort
+  "UP",  # pyupgrade
+  "B",   # bugbear
+  "C4",  # comprehensions
+]
+ignore = [
+  "E501",  # bỏ giới hạn line quá dài (đã do line-length kiểm soát)
+]
